@@ -1,0 +1,17 @@
+# Dumps contain private keys / access keys / tokens - never commit
+*-dump-*.txt
+ssh-dump*.txt
+aws-dump*.txt
+zsh-dump*.txt
+bash-dump*.txt
+
+# Generated reports
+apps-*.txt
+apps-*.csv
+repo-sources*.tsv
+repo-sources*.md
+
+# rclone config holds OAuth tokens and crypt passwords
+rclone.conf
+
+.DS_Store
