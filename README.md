@@ -449,6 +449,15 @@ remote, and the crypt password + salt.
    brew bundle --file=~/Desktop/mac-dump/Brewfile
    ```
 
+   **The Brewfile only has what Homebrew installed.** Apps downloaded from a vendor's website
+   (`.dmg`/`.pkg`, e.g. VS Code, VirtualBox, Docker Desktop) are not in it, and `brew bundle` doesn't
+   warn about them. Check `apps-*.txt`: apps marked `other` came from outside Homebrew. Reinstall them
+   as casks so the next `make brewfile` includes them:
+
+   ```bash
+   brew install --cask visual-studio-code virtualbox docker-desktop
+   ```
+
    Use `apps-*.txt` as a checklist for App Store and `.dmg` installs. No dump? `~/.aws` is on Drive
    too: `rclone copy gdrive-crypt:current/.aws ~/.aws`, then `chmod 700 ~/.aws` and
    `chmod 600 ~/.aws/*`. The Brewfile is at `gdrive-crypt:current/dotfiles/.homebrew/Brewfile`.
@@ -467,6 +476,8 @@ remote, and the crypt password + salt.
    | `epub-to-pdf` | cask gone | calibre: `ebook-convert in.epub out.pdf` |
    | uv tool fails to build | uv picks the newest Python, which wheels may not support yet | `uv tool install --python 3.13 <tool>` |
    | "taps are not trusted" | new tap trust check | `brew untap <tap>` if unused, else `brew trust <tap>` |
+   | `Cask 'docker-desktop' conflicts with 'rancher'` | both ship the `docker` CLI and socket | keep one: `brew uninstall --cask --zap rancher`, then swap the line in the Brewfile |
+   | uninstall: "Unable to remove some files" | macOS blocks the terminal app from deleting apps | give it App Management + Full Disk Access (Privacy & Security), restart it, `rm -rf` the app left in `/opt/homebrew/Caskroom/<cask>/<ver>/`, re-run with `--force` |
 
 7. 🟢 **Files from Drive.** Copy what you want back; for dotfiles, pick individual files rather than
    the whole tree:
