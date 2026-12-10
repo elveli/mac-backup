@@ -7,13 +7,13 @@
 
   <rect x="0" y="0" width="800" height="1270" fill="#ffffff"/>
   <text x="20" y="34" font-size="19" font-weight="700">Moving to a new Mac with mac-backup</text>
-  <text x="20" y="56" fill="#57606a">Data travels three ways: an encrypted Google Drive backup, your git</text>
-  <text x="20" y="72" fill="#57606a">remotes, and a one-off dump folder. Top to bottom, old Mac to new.</text>
+  <text x="20" y="56" fill="#424a53">Data travels three ways: an encrypted Google Drive backup, your git</text>
+  <text x="20" y="72" fill="#424a53">remotes, and a one-off dump folder. Top to bottom, old Mac to new.</text>
 
   <!-- Old laptop -->
   <rect x="20" y="90" width="760" height="380" rx="10" fill="#fff5f5" stroke="#cf222e"/>
   <text x="36" y="114" font-weight="700" fill="#cf222e">Old laptop</text>
-  <text x="104" y="114" fill="#57606a">· everything lives here today</text>
+  <text x="104" y="114" fill="#424a53">· everything lives here today</text>
 
   <g font-size="12">
     <circle cx="44" cy="142" r="9" fill="#cf222e"/><text x="44" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
@@ -24,7 +24,7 @@
     <text x="62" y="194"><tspan font-weight="600">make backup</tspan>: Drive is up to date</text>
     <circle cx="44" cy="214" r="9" fill="#cf222e"/><text x="44" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
     <text x="62" y="218">Move mac-dump to the new laptop (AirDrop, USB or Drive)</text>
-    <text x="36" y="248" fill="#57606a" font-size="11">Later, once the new laptop's nightly backup works:</text>
+    <text x="36" y="248" fill="#424a53" font-size="11">Later, once the new laptop's nightly backup works:</text>
     <circle cx="44" cy="268" r="9" fill="#cf222e"/><text x="44" y="272" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
     <text x="62" y="272"><tspan font-weight="600">make uninstall</tspan>, <tspan font-weight="600">rclone config delete</tspan> the remotes</text>
     <circle cx="44" cy="292" r="9" fill="#cf222e"/><text x="44" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">6</text>
@@ -33,65 +33,65 @@
 
   <rect x="36" y="318" width="300" height="134" rx="6" fill="#ffffff" stroke="#1f6feb" stroke-width="1.5"/>
   <text x="186" y="340" text-anchor="middle" font-weight="600">Files + config</text>
-  <text x="186" y="358" text-anchor="middle" fill="#57606a" font-size="11">~/Documents · ~/Documents_local</text>
-  <text x="186" y="373" text-anchor="middle" fill="#57606a" font-size="11">~/Downloads · ~/.ssh · ~/.aws</text>
-  <text x="186" y="388" text-anchor="middle" fill="#57606a" font-size="11">~/.* dotfiles (filtered), VS Code settings</text>
-  <text x="186" y="403" text-anchor="middle" fill="#57606a" font-size="11">VirtualBox config + .vbox files</text>
-  <text x="186" y="418" text-anchor="middle" fill="#57606a" font-size="11">Brewfile · repo-sources.tsv (repo list)</text>
+  <text x="186" y="358" text-anchor="middle" fill="#424a53" font-size="11">~/Documents · ~/Documents_local</text>
+  <text x="186" y="373" text-anchor="middle" fill="#424a53" font-size="11">~/Downloads · ~/.ssh · ~/.aws</text>
+  <text x="186" y="388" text-anchor="middle" fill="#424a53" font-size="11">~/.* dotfiles (filtered), VS Code settings</text>
+  <text x="186" y="403" text-anchor="middle" fill="#424a53" font-size="11">VirtualBox config + .vbox files</text>
+  <text x="186" y="418" text-anchor="middle" fill="#424a53" font-size="11">Brewfile · repo-sources.tsv (repo list)</text>
   <text x="186" y="438" text-anchor="middle" fill="#1f6feb" font-size="11">caches, VM disks, package stores excluded</text>
 
   <rect x="352" y="318" width="190" height="134" rx="6" fill="#ffffff" stroke="#57606a"/>
   <text x="447" y="340" text-anchor="middle" font-weight="600">Git repos</text>
-  <text x="447" y="358" text-anchor="middle" fill="#57606a" font-size="11">~/git · ~/github · ~/gitlab</text>
-  <text x="447" y="388" text-anchor="middle" fill="#57606a" font-size="11">not in the Drive backup;</text>
-  <text x="447" y="403" text-anchor="middle" fill="#57606a" font-size="11">only their list is</text>
+  <text x="447" y="358" text-anchor="middle" fill="#424a53" font-size="11">~/git · ~/github · ~/gitlab</text>
+  <text x="447" y="388" text-anchor="middle" fill="#424a53" font-size="11">not in the Drive backup;</text>
+  <text x="447" y="403" text-anchor="middle" fill="#424a53" font-size="11">only their list is</text>
 
   <rect x="558" y="318" width="206" height="134" rx="6" fill="#ffffff" stroke="#d9480f" stroke-width="1.5"/>
   <text x="661" y="340" text-anchor="middle" font-weight="600">~/Desktop/mac-dump</text>
-  <text x="661" y="358" text-anchor="middle" fill="#57606a" font-size="11">ssh · aws · zsh · bash dumps</text>
-  <text x="661" y="373" text-anchor="middle" fill="#57606a" font-size="11">Brewfile · apps list</text>
+  <text x="661" y="358" text-anchor="middle" fill="#424a53" font-size="11">ssh · aws · zsh · bash dumps</text>
+  <text x="661" y="373" text-anchor="middle" fill="#424a53" font-size="11">Brewfile · apps list</text>
   <text x="661" y="403" text-anchor="middle" fill="#d9480f" font-size="11" font-weight="600">unencrypted:</text>
   <text x="661" y="418" text-anchor="middle" fill="#d9480f" font-size="11">never email, chat or iCloud</text>
 
   <!-- Outside: Google Drive -->
   <rect x="36" y="540" width="300" height="160" rx="8" fill="#eef4ff" stroke="#1f6feb"/>
   <text x="52" y="563" font-weight="700">Google Drive</text>
-  <text x="52" y="580" fill="#57606a" font-size="11">gdrive-crypt: · encrypted names + data</text>
+  <text x="52" y="580" fill="#424a53" font-size="11">gdrive-crypt: · encrypted names + data</text>
   <text x="52" y="602" font-size="11">current/Documents/ · current/Downloads/</text>
   <text x="52" y="618" font-size="11">current/.ssh/ · current/.aws/</text>
   <text x="52" y="634" font-size="11">current/dotfiles/ · current/VirtualBox/</text>
   <text x="52" y="656" font-size="11">archive/YYYY-MM-DD_HHMM/</text>
-  <text x="52" y="672" fill="#57606a" font-size="11">whatever a sync changed or deleted,</text>
-  <text x="52" y="687" fill="#57606a" font-size="11">kept instead of lost</text>
+  <text x="52" y="672" fill="#424a53" font-size="11">whatever a sync changed or deleted,</text>
+  <text x="52" y="687" fill="#424a53" font-size="11">kept instead of lost</text>
 
   <!-- Outside: git remotes -->
   <rect x="352" y="540" width="190" height="160" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-dasharray="4 3"/>
   <text x="447" y="563" text-anchor="middle" font-weight="700">GitHub / GitLab</text>
-  <text x="447" y="580" text-anchor="middle" fill="#57606a" font-size="11">your own git remotes</text>
-  <text x="447" y="610" text-anchor="middle" fill="#57606a" font-size="11">the repos keep living here;</text>
-  <text x="447" y="625" text-anchor="middle" fill="#57606a" font-size="11">Drive holds only the list,</text>
-  <text x="447" y="640" text-anchor="middle" fill="#57606a" font-size="11">repo-sources.tsv</text>
+  <text x="447" y="580" text-anchor="middle" fill="#424a53" font-size="11">your own git remotes</text>
+  <text x="447" y="610" text-anchor="middle" fill="#424a53" font-size="11">the repos keep living here;</text>
+  <text x="447" y="625" text-anchor="middle" fill="#424a53" font-size="11">Drive holds only the list,</text>
+  <text x="447" y="640" text-anchor="middle" fill="#424a53" font-size="11">repo-sources.tsv</text>
 
   <!-- Old -> outside -->
   <line x1="186" y1="452" x2="186" y2="538" stroke="#1f6feb" stroke-width="2.5" marker-end="url(#a-drv)"/>
   <text x="196" y="490" font-size="11" fill="#1f6feb" font-weight="600">make backup</text>
   <text x="196" y="505" font-size="10" fill="#1f6feb">nightly 02:00 (launchd)</text>
   <line x1="447" y1="452" x2="447" y2="538" stroke="#57606a" stroke-width="2" marker-end="url(#a-dim)"/>
-  <text x="457" y="498" font-size="11" fill="#57606a" font-weight="600">git push</text>
+  <text x="457" y="498" font-size="11" fill="#424a53" font-weight="600">git push</text>
 
   <!-- Dump folder, straight across -->
   <line x1="620" y1="452" x2="620" y2="788" stroke="#d9480f" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a-dmp)"/>
   <text x="632" y="600" font-size="11" fill="#d9480f" font-weight="600">AirDrop / USB</text>
   <text x="632" y="615" font-size="11" fill="#d9480f">or via Drive</text>
-  <text x="632" y="635" font-size="10" fill="#57606a">migration only,</text>
-  <text x="632" y="649" font-size="10" fill="#57606a">not part of the backup</text>
+  <text x="632" y="635" font-size="10" fill="#424a53">migration only,</text>
+  <text x="632" y="649" font-size="10" fill="#424a53">not part of the backup</text>
 
   <!-- Outside -> new -->
   <line x1="186" y1="700" x2="186" y2="788" stroke="#1f6feb" stroke-width="2.5" marker-end="url(#a-drv)"/>
   <text x="196" y="732" font-size="11" fill="#1f6feb" font-weight="600">rclone copy</text>
   <text x="196" y="747" font-size="10" fill="#1f6feb">restore, before any backup</text>
   <line x1="447" y1="700" x2="447" y2="788" stroke="#57606a" stroke-width="2" marker-end="url(#a-dim)"/>
-  <text x="457" y="740" font-size="11" fill="#57606a" font-weight="600">clone-repos.sh</text>
+  <text x="457" y="740" font-size="11" fill="#424a53" font-weight="600">clone-repos.sh</text>
 
   <!-- New laptop -->
   <rect x="20" y="760" width="760" height="460" rx="10" fill="#eefbf0" stroke="#1a7f37"/>
@@ -99,22 +99,22 @@
 
   <rect x="36" y="790" width="300" height="104" rx="6" fill="#ffffff" stroke="#1f6feb" stroke-width="1.5"/>
   <text x="186" y="812" text-anchor="middle" font-weight="600">Files + config</text>
-  <text x="186" y="830" text-anchor="middle" fill="#57606a" font-size="11">~/Documents · ~/Downloads</text>
-  <text x="186" y="845" text-anchor="middle" fill="#57606a" font-size="11">dotfiles · ~/.gitconfig</text>
-  <text x="186" y="860" text-anchor="middle" fill="#57606a" font-size="11">~/.ssh · ~/.aws (or from the dump)</text>
-  <text x="186" y="875" text-anchor="middle" fill="#57606a" font-size="11">code --install-extension</text>
+  <text x="186" y="830" text-anchor="middle" fill="#424a53" font-size="11">~/Documents · ~/Downloads</text>
+  <text x="186" y="845" text-anchor="middle" fill="#424a53" font-size="11">dotfiles · ~/.gitconfig</text>
+  <text x="186" y="860" text-anchor="middle" fill="#424a53" font-size="11">~/.ssh · ~/.aws (or from the dump)</text>
+  <text x="186" y="875" text-anchor="middle" fill="#424a53" font-size="11">code --install-extension</text>
 
   <rect x="352" y="790" width="190" height="104" rx="6" fill="#ffffff" stroke="#57606a"/>
   <text x="447" y="812" text-anchor="middle" font-weight="600">Git repos</text>
-  <text x="447" y="830" text-anchor="middle" fill="#57606a" font-size="11">~/git · ~/github · ~/gitlab</text>
-  <text x="447" y="845" text-anchor="middle" fill="#57606a" font-size="11">cloned from repo-sources.tsv</text>
+  <text x="447" y="830" text-anchor="middle" fill="#424a53" font-size="11">~/git · ~/github · ~/gitlab</text>
+  <text x="447" y="845" text-anchor="middle" fill="#424a53" font-size="11">cloned from repo-sources.tsv</text>
 
   <rect x="558" y="790" width="206" height="104" rx="6" fill="#ffffff" stroke="#d9480f" stroke-width="1.5"/>
   <text x="661" y="812" text-anchor="middle" font-weight="600">From the dump</text>
-  <text x="661" y="830" text-anchor="middle" fill="#57606a" font-size="11">cat-*.sh --restore</text>
-  <text x="661" y="845" text-anchor="middle" fill="#57606a" font-size="11">aws · zsh · bash (· ssh)</text>
-  <text x="661" y="860" text-anchor="middle" fill="#57606a" font-size="11">brew bundle (Brewfile)</text>
-  <text x="661" y="875" text-anchor="middle" fill="#57606a" font-size="11">apps list: install the rest by hand</text>
+  <text x="661" y="830" text-anchor="middle" fill="#424a53" font-size="11">cat-*.sh --restore</text>
+  <text x="661" y="845" text-anchor="middle" fill="#424a53" font-size="11">aws · zsh · bash (· ssh)</text>
+  <text x="661" y="860" text-anchor="middle" fill="#424a53" font-size="11">brew bundle (Brewfile)</text>
+  <text x="661" y="875" text-anchor="middle" fill="#424a53" font-size="11">apps list: install the rest by hand</text>
 
   <g font-size="12">
     <circle cx="44" cy="926" r="9" fill="#1a7f37"/><text x="44" y="930" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
@@ -137,8 +137,8 @@
 
   <rect x="36" y="1122" width="728" height="80" rx="6" fill="#fff8e6" stroke="#bf8700"/>
   <text x="52" y="1146" font-weight="700" fill="#9a6700">⚠ No make backup / make launchd before step 7</text>
-  <text x="52" y="1166" fill="#57606a" font-size="11">rclone sync makes Drive match this near-empty Mac: everything in current/ would move</text>
-  <text x="52" y="1181" fill="#57606a" font-size="11">into archive/. Still recoverable, but restore from current/ first.</text>
+  <text x="52" y="1166" fill="#424a53" font-size="11">rclone sync makes Drive match this near-empty Mac: everything in current/ would move</text>
+  <text x="52" y="1181" fill="#424a53" font-size="11">into archive/. Still recoverable, but restore from current/ first.</text>
 
   <!-- Legend -->
   <text x="20" y="1252" font-weight="600">Legend</text>
