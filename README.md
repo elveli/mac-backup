@@ -84,6 +84,7 @@ Done: it now runs every night. Next:
 - [Moving to a new laptop](#moving-to-a-new-laptop)
   - [🔴 On the old laptop](#-on-the-old-laptop)
   - [🟢 On the new laptop](#-on-the-new-laptop)
+  - [Timestamps and permissions](#timestamps-and-permissions)
   - [After the move](#after-the-move)
 - [Troubleshooting](#troubleshooting)
   - [Token expired (invalid_grant)](#token-expired-invalid_grant)
@@ -573,6 +574,9 @@ remote, and the crypt password + salt.
    rclone lsf gdrive-crypt:current/dotfiles
    ```
 
+   Modification times come back; creation dates and permissions don't, see
+   [Timestamps and permissions](#timestamps-and-permissions).
+
    VS Code settings and extensions. VS Code is not in the Brewfile if it was installed from a `.dmg`,
    so install it first (skip if `/Applications/Visual Studio Code.app` exists). The full path to `code`
    works before the CLI is on PATH:
@@ -594,6 +598,21 @@ remote, and the crypt password + salt.
    make backup-dry
    make backup
    ```
+
+### Timestamps and permissions
+
+What survives the move (tested with rclone 1.76, Drive + crypt):
+
+| Path | Modification time | Creation date | Permissions |
+|---|---|---|---|
+| rclone (`backup-*.sh` → Drive → `rclone copy`) | ✅ files and subfolders; the top folder you copy into gets the restore time | ❌ becomes the modification time | ❌ new files get 644; `chmod` `~/.ssh`, `~/.aws` as above |
+| Dumps (`cat-*.sh --restore`) | ❌ restore time | ❌ | ✅ mode re-applied |
+| Git repos (`clone-repos.sh`) | ❌ checkout time | ❌ | executable bit only |
+
+The scripts deliberately don't use rclone's `-M`/`--metadata`. Drive does store the creation date and
+mode with `-M`, but on download rclone restores only the mode, not the creation date, and it writes
+Drive's own metadata (`user.owner` with your email, `user.starred`, ...) onto every file as xattrs.
+Extended attributes and Finder tags are not kept either way.
 
 ### After the move
 
