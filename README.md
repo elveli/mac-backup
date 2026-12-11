@@ -13,8 +13,63 @@ Personal macOS backup and migration toolkit. It does two jobs:
 
 ![Old laptop, Google Drive, GitHub/GitLab and new laptop, with the steps on each laptop](docs/migration.svg)
 
+## Quick start
+
+Nightly encrypted backup in four steps. The rest of this README explains each one in detail.
+
+**You need:** a Mac with [Homebrew](https://brew.sh), a Google account, and your own Google OAuth
+client ID + secret ([Google links](#google-links)). Publish the OAuth app, or the token expires
+after 7 days ([why](#token-expired-invalid_grant)).
+
+**1. Connect rclone to Google Drive.** A browser opens for the Google login.
+
+```bash
+brew install rclone
+read -r "CID?Client ID: "; read -rs "CSEC?Client secret: "; echo
+rclone config create google-drive drive client_id="$CID" client_secret="$CSEC" \
+  scope=drive.appfolder root_folder_id=appDataFolder
+unset CID CSEC
+```
+
+**2. Add the encrypted remote.** Pick two passwords and store them in a password manager: without
+them the backup cannot be decrypted.
+
+```bash
+read -rs "P1?Crypt password: "; echo; read -rs "P2?Crypt salt: "; echo
+rclone config create gdrive-crypt crypt remote=google-drive:MacBackup \
+  filename_encryption=standard directory_name_encryption=true \
+  password="$P1" password2="$P2" --obscure
+unset P1 P2
+```
+
+**3. Install the scripts and the 02:00 nightly job.**
+
+```bash
+git clone git@github.com:<you>/mac-backup.git ~/github/mac-backup
+cd ~/github/mac-backup
+make install launchd status
+```
+
+Then give `/bin/bash` Full Disk Access (System Settings → Privacy & Security).
+
+**4. Run it once and check.**
+
+```bash
+make backup-dry
+make backup
+make log
+```
+
+Done: it now runs every night. Next:
+
+- What gets backed up and where: [How it works](#how-it-works)
+- Checking on it, browsing the backup: [Daily use](#daily-use)
+- Got a new Mac: [Moving to a new laptop](#moving-to-a-new-laptop)
+- Backup fails with `invalid_grant`: [Token expired](#token-expired-invalid_grant)
+
 ## Contents
 
+- [Quick start](#quick-start)
 - [How it works](#how-it-works)
   - [Remote layout](#remote-layout)
 - [Setup](#setup)
