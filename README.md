@@ -63,6 +63,7 @@ make log
 Done: it now runs every night. Next:
 
 - What gets backed up and where: [How it works](#how-it-works)
+- Add folders or excludes: [Choosing what to back up](#choosing-what-to-back-up)
 - Checking on it, browsing the backup: [Daily use](#daily-use)
 - Got a new Mac: [Moving to a new laptop](#moving-to-a-new-laptop)
 - Backup fails with `invalid_grant`: [Token expired](#token-expired-invalid_grant)
@@ -71,6 +72,7 @@ Done: it now runs every night. Next:
 
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
+  - [Choosing what to back up](#choosing-what-to-back-up)
   - [Remote layout](#remote-layout)
 - [Setup](#setup)
   - [1. rclone + remotes](#1-rclone--remotes)
@@ -106,6 +108,33 @@ Both backup scripts run nightly at 02:00 via launchd and log to `~/Library/Logs/
 `rclone sync` makes the remote match the local folder; anything it changes or deletes on the remote
 moves to `archive/<run>/` instead of being lost. Caches, VM disks and package stores are excluded
 to save Drive quota (`config/rclone/dotfiles-filter.txt`).
+
+### Choosing what to back up
+
+There is no config file; the lists live in the scripts. The scripts are symlinked into `~/bin`,
+so an edit in the repo takes effect at the next run.
+
+| To change | Edit | Default |
+|---|---|---|
+| Folders synced to Drive | `DIRS=(...)` in `bin/backup-gdrive.sh` (paths relative to `$HOME`) | `Documents Documents_local Downloads .ssh .aws` |
+| Dotfiles included | `config/rclone/dotfiles-filter.txt` | all `~/.*` minus caches, VM disks, package stores |
+| Repo roots in the repo list | `ROOTS=` in `bin/list-repo-sources.sh`, or pass roots as arguments | `~/git ~/gitlab ~/github` |
+| VS Code / VirtualBox | fixed paths in `bin/backup-dotfiles.sh` | VS Code `User/` settings, VirtualBox config + `.vbox` |
+
+A folder in `DIRS` that doesn't exist is logged as `SKIP`, not an error. Try a new or big folder with
+`backup-gdrive.sh --dry-run -P` first: Drive quota is limited. Removing a folder from `DIRS` stops
+syncing it but leaves its copy in `current/<dir>`; remove that with `rclone purge` if you need the space.
+
+**Excludes:**
+
+- **Folders in `DIRS`:** everything is backed up except `.DS_Store` and the AWS `sso/cache`, `cli/cache`
+  (the `--exclude` lines in `bin/backup-gdrive.sh`; add more there).
+- **Dotfiles:** `dotfiles-filter.txt` is an [rclone filter](https://rclone.org/filtering/) read top
+  to bottom, first match wins: `- /.cache/**` excludes, the closing `+ /.*` / `+ /.*/**` / `- **`
+  keep only hidden files and folders in `~`. Put new `-` lines above the `+` lines.
+- **Already uploaded files stay on Drive** when you exclude them later; see
+  [Changing excludes](#changing-excludes) to remove them and free the quota.
+- Check what the filter keeps, with sizes: `rclone ncdu ~ --filter-from ~/.config/rclone/dotfiles-filter.txt`.
 
 ### Remote layout
 
